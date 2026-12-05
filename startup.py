@@ -130,6 +130,7 @@ def run_main():
 	try:
 		result = subprocess.run([sys.executable, main_path], capture_output=True, text=True)
 		print(result.stdout)
+		print(result.stderr)
 	except Exception as exc:
 		print("running main.py failed: {}".format(exc))
 

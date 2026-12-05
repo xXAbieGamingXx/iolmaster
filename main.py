@@ -44,7 +44,7 @@ left_examined = True
 right_examined = True
 name_of_doctor = "Angela Nahl, MD"
 url = "https://calc.apacrs.org/toric_calculator20/Toric%20Calculator.aspx"
-screenshot_coords = (215, 265, 1080, 820) # x, y, x, y
+screenshot_coords = (215, 275, 1080, 840) # x, y, x, y
 UART_PORT = "/dev/ttyAMA0"
 BAUDRATE = 115200
 sleep_interval = .05
@@ -132,10 +132,10 @@ def clamp(value, min, max):
 
 def clamp_constants(constants):
 	# name, flat k, flat axis, steep k, steep axis, axial length, optical acd, wtw
-	constants[1] = clamp(contants[1], 30, 60)
-	constants[2] = clamp(contants[2], 0, 180)
-	constants[3] = clamp(contants[3], 30, 60)
-	constants[4] = clamp(contants[4], 0, 180)
+	constants[1] = clamp(constants[1], 30, 60)
+	constants[2] = clamp(constants[2], 0, 180)
+	constants[3] = clamp(constants[3], 30, 60)
+	constants[4] = clamp(constants[4], 0, 180)
 	if(constants[3] < constants[1]):
 		tmp = constants[3]
 		constants[3] = constants[1]
@@ -143,9 +143,9 @@ def clamp_constants(constants):
 		tmp = constants[2]
 		constants[2] = constants[4]
 		constants[4] = tmp
-	constants[5] = clamp(contants[5], 12, 38)
-	constants[6] = clamp(contants[6], 0, 6)
-	constants[7] = clamp(contants[7], 8, 14)
+	constants[5] = clamp(constants[5], 12, 38)
+	constants[6] = clamp(constants[6], 0, 6)
+	constants[7] = clamp(constants[7], 8, 14)
 
 def get_data():
 	with open("export.csv", "r") as file:
@@ -286,6 +286,6 @@ if(__name__ == "__main__"):
 		main(True)
 	if(right_examined):
 		main(False)
-	# print_data()
-	# subprocess.run(["rm", "-f", "left.png", "right.png"])
+	print_data()
+	subprocess.run(["rm", "-f", "left.png", "right.png"])
 	time.sleep(5) # let the prints finish
