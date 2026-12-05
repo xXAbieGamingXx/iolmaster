@@ -123,6 +123,30 @@ def paste_data(driver, left):
 	box = tuple(int(v * dpr) for v in (x1, y1 - chrome_top, x2, y2 - chrome_top))
 	image.crop(box).save(output)
 
+def clamp(value, min, max):
+	if value < min:
+		value = min
+	elif value > max:
+		value = max
+	return value
+
+def clamp_constants(constants):
+	# name, flat k, flat axis, steep k, steep axis, axial length, optical acd, wtw
+	constants[1] = clamp(contants[1], 30, 60)
+	constants[2] = clamp(contants[2], 0, 180)
+	constants[3] = clamp(contants[3], 30, 60)
+	constants[4] = clamp(contants[4], 0, 180)
+	if(constants[3] < constants[1]):
+		tmp = constants[3]
+		constants[3] = constants[1]
+		constants[1] = tmp
+		tmp = constants[2]
+		constants[2] = constants[4]
+		constants[4] = tmp
+	constants[5] = clamp(contants[5], 12, 38)
+	constants[6] = clamp(contants[6], 0, 6)
+	constants[7] = clamp(contants[7], 8, 14)
+
 def get_data():
 	with open("export.csv", "r") as file:
 		reader = csv.reader(file, delimiter=";")
@@ -195,7 +219,9 @@ def get_data():
 					wtw.append(row[28])
 					wtw.append(row[29])
 					make_floats(wtw)
-					right_constants.append(sum(wtw)/len(wtw))							
+					right_constants.append(sum(wtw)/len(wtw))
+	clamp_constants(left_constants)
+	clamp_constants(right_constants)
 
 def get_printer_name():
 	"""Return the queue name written by setup.sh, or None to use the CUPS default."""
